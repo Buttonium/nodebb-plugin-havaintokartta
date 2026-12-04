@@ -5,6 +5,12 @@
   "library": "library.js",
   "settingsRoute": "/admin/plugins/havaintokartta",
   "hooks": [
+    { "hook": "static:api.routes", "method": "newsTopics.mount" },
+    { "hook": "filter:topic.create", "method": "newsTopics.beforeTopicCreate" },
+    { "hook": "action:topic.post", "method": "newsTopics.afterTopicPost" },
+    { "hook": "filter:post-queue.save", "method": "newsTopics.beforeQueueSave" },
+    { "hook": "filter:post-queue:submitFromQueue", "method": "newsTopics.beforeQueueSubmit" },
+    { "hook": "action:post-queue:removeFromQueue", "method": "newsTopics.onQueueRemoval" },
     {
       "hook": "static:app.load",
       "method": "init"

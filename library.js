@@ -5,7 +5,7 @@ const adminController = require('./lib/admin/storage');
 const { getConfig } = require('./lib/config');
 const { buildTopicUrl } = require('./lib/utils');
 
-const plugin = {};
+const plugin = { newsTopics: require('./lib/news-topics') };
 
 plugin.init = async function init(params) {
   routes.mount(params.router);
